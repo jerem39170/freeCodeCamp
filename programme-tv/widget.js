@@ -3,9 +3,9 @@
 // Les minutes partent de "midnight". Un titre vide est un trou. Aujourd'hui est complet, les 6 jours suivants ont leur soirée.
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const LEFT = { textAlign: "leading", maxWidth: "infinity", frameAlign: "leading" };
-const ground = { light: "#FFC79B", dark: "#3C1E01" }, well = { light: "#FFB06E", dark: "#512A01" }, ink = { light: "#321800", dark: "#FEEFE3" };
-const gray = { light: "#321800BF", dark: "#FEEFE3B8" }, accent = { light: "#6B3900", dark: "#FFB578" };
-const root = { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, design: "rounded", lineGap: 3, padding: 4, ...FULL };
+const ground = "#0E0E10", sheen = "#29292C", well = "#38383C", ink = "#F4F2F0";   // le noir satiné du fond d'écran, clair ou sombre
+const gray = "#F4F2F0B8", accent = "#D99A66";   // et son filet cuivré
+const root = { containerBackground: { linear: [sheen, ground], from: "topTrailing", to: "bottomLeading" }, tint: accent, color: ink, design: "rounded", lineGap: 3, padding: 4, ...FULL };
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([key, s]) => [key, s.default]));
 const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: ink, lineLimit: 1, ...o });
 const second = (s, font = 13, o = {}) => t(s, font, "regular", { color: gray, ...LEFT, ...o });
