@@ -1,8 +1,8 @@
 {
- "skill": "e73a1e9e.c8438e4a",
+ "skill": "e73a1e9e.b924ef60",
  "harness": "1.1",
  "name": "Programme TV",
- "prompt": "J'aimerai un widget qui me sert de programme tv sur toutes les chaîne tnt ainsi que tous ce qu'il y a sur canal+. Ce widget prendra toutes la place de la page. Un bouton de mise à jour, et le programme sur 7 jours à chaque fois. Les couleurs collent avec mon fond d'écran, noir et gris avec un filet cuivré. Il faut aussi le nom des chaînes. 9 chaînes par page avec la barre de progression.",
+ "prompt": "J'aimerai un widget qui me sert de programme tv sur toutes les chaîne tnt ainsi que tous ce qu'il y a sur canal+. Ce widget prendra toutes la place de la page. Un bouton de mise à jour, et le programme sur 7 jours à chaque fois. Les couleurs collent avec mon fond d'écran, noir et gris avec un filet cuivré. Il faut aussi le nom des chaînes. 9 chaînes par page avec la barre de progression. Des filtres comme sport, cinéma, etc.",
  "look": {
   "level": 3,
   "style": "Touches de télécommande",
