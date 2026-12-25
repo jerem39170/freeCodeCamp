@@ -122,10 +122,10 @@ widget = {
           HStack({ spacing: 8 }, key(s.row, 28, 13), t(s.row.name, 13, "semibold", { lineLimit: 2, minScale: 0.85, ...LEFT })), Spacer({ minLength: 0 }),
           t(title(s), 13, "bold", { lineLimit: 2, minScale: 0.7, ...LEFT }), second(when(s), 13, { padding: { vertical: 4 } }), bar(s)))));
     }
-    // Une ligne : la touche, la chaîne et l'heure, le titre, la part déjà passée. L'iPhone serre un peu les lignes : 10 dans le Très grand.
+    // Une ligne : la touche, la chaîne et l'heure, le titre, la part déjà passée. 9 lignes avec la barre dans le Très grand, 10 le soir.
     const size = 13, line = (s, h) => HStack({ spacing: 12, height: h, maxWidth: "infinity", frameAlign: "leading" }, key(s.row, xl ? 32 : 36, size),
-      VStack({ align: "leading", spacing: 4, maxWidth: "infinity", frameAlign: "leading" }, HStack({ spacing: 8, align: "baseline" }, t(s.row.name, size, "bold", { color: accent, ...LEFT }), t(when(s), size, "regular", { color: gray, fixedSize: true })),
-        t(title(s), size, "semibold", { ...LEFT, minScale: 0.85 }), evening || !wide ? null : bar(s)));
+      VStack({ align: "leading", spacing: xl && !evening ? 3 : 4, maxWidth: "infinity", frameAlign: "leading" }, HStack({ spacing: 8, align: "baseline" }, t(s.row.name, size, "bold", { color: accent, ...LEFT }), t(when(s), size, "regular", { color: gray, fixedSize: true })),
+        t(title(s), size, "semibold", { ...LEFT, minScale: 0.85 }), evening || !xl && !wide ? null : bar(s, xl ? 3 : 4)));
     const rows = (h, head, o = {}, canal = view.canal) => List({ id: (canal ? "canal" : "tnt") + (evening ? view.day : "Direct"), spacing: 0 }, Header({ height: 32, ...o }, t(head, medium ? 15 : 17, "bold", { ...LEFT, minScale: 0.75 })),
       slots(canal ? g.canal : g.tnt).map(s => line(s, h)));
 
@@ -138,6 +138,6 @@ widget = {
     if (wide) { const h = (H - 16 - 40 - 8 - 32 - 20) / 4, column = canal => VStack(FULL, slots(canal ? g.canal : g.tnt).length ? rows(h, heads(canal), {}, canal) : empty);
       return VStack(page, HStack({ ...top, height: 40 }, bouquets, direct, g ? week : null, Spacer(), again), g ? HStack({ spacing: 32, align: "top", ...FULL }, column(view.canal), column(!view.canal)) : empty); }
     return VStack(page, HStack(top, bouquets, direct, Spacer(), again), g ? HStack({ margin: { horizontal: -4 } }, week) : null,
-      slots().length ? rows((H - 16 - 36 - 8 - 40 - 8 - 32 - 20) / (xl ? 9 : 4), heads()) : empty);
+      slots().length ? rows((H - 16 - 36 - 8 - 40 - 8 - 32 - 20) / (!xl ? 4 : evening ? 9 : 8.75), heads()) : empty);
   },
 };
