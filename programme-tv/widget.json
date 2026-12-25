@@ -1,4 +1,37 @@
-{"skill": "e73a1e9e.bdcbdae3", "harness": "1.1", "name": "Programme TV", "prompt": "J'aimerai un widget qui me sert de programme tv sur toutes les chaîne tnt ainsi que tous ce qu'il y a sur canal+. Ce widget prendra toutes la place de la page.",
-"look": {"level": 3, "style": "Touches de télécommande", "idea": "Ce qui passe maintenant et ce soir, chaîne par chaîne", "hero": "Les titres en cours, menés par la touche de la chaîne", "archetype": "color-coded list", "palette": "light orange, brown ink", "type": "rounded"},
-"hosts": [], "location": false, "settings": [], "connector": null, "feed": true,
-"updates": [{"kind": "routine", "origin": "inferred", "cron": "CRON_TZ=Europe/Paris 13 6 * * *", "when": "chaque matin vers 6 h 15", "reads": [], "most": {"tnt": 26, "canal": 28}}, {"kind": "clock", "origin": "inferred", "every": 15}]}
+{
+ "skill": "e73a1e9e.a1c0bfbc",
+ "harness": "1.1",
+ "name": "Programme TV",
+ "prompt": "J'aimerai un widget qui me sert de programme tv sur toutes les chaîne tnt ainsi que tous ce qu'il y a sur canal+. Ce widget prendra toutes la place de la page. Un bouton de mise à jour, et le programme sur 7 jours à chaque fois.",
+ "look": {
+  "level": 3,
+  "style": "Touches de télécommande",
+  "idea": "Ce qui passe maintenant et ce soir, chaîne par chaîne",
+  "hero": "Les titres en cours, menés par la touche de la chaîne",
+  "archetype": "color-coded list",
+  "palette": "light orange, brown ink",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "feed": true,
+ "updates": [
+  {
+   "kind": "routine",
+   "origin": "inferred",
+   "cron": "CRON_TZ=Europe/Paris 13 6 * * *",
+   "when": "chaque matin vers 6 h 15",
+   "reads": [],
+   "most": {
+    "parts": 15
+   }
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 15
+  }
+ ]
+}
