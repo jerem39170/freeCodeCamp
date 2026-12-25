@@ -43,7 +43,7 @@ const inflate = src => {
   return out;
 };
 const utf8 = b => { let s = ""; for (let i = 0; i < b.length;) { const c = b[i++]; const k = c < 128 ? 0 : c < 224 ? 1 : c < 240 ? 2 : 3; let v = k ? c & 63 >> k : c; for (let j = 0; j < k; j++) v = v << 6 | b[i++] & 63; s += String.fromCodePoint(v); } return s; };
-const rowsOf = text => { const tnt = [], canal = []; for (const l of text.split("\n")) { const [head, shows] = l.split("\t"), m = /^(\d+) (.+)$/.exec(head); if (shows) (m ? tnt : canal).push({ number: m ? m[1] : "", name: m ? m[2] : head, shows }); } return { tnt: tnt.slice(0, 30), canal: canal.slice(0, 32) }; };
+const rowsOf = text => { const tnt = [], canal = []; for (const l of text.split("\n")) { const [head, shows] = l.split("\t"), m = /^(\d+) (.+)$/.exec(head); if (shows) (m ? tnt : canal).push({ number: m ? m[1] : "", name: m ? m[2] : head === "Canal+" ? head : "Canal+ " + head, icon: head, shows }); } return { tnt: tnt.slice(0, 30), canal: canal.slice(0, 32) }; };
 const parse = shows => shows.split("|").map(x => { const i = x.indexOf(" "); return { at: parseInt(x, 10), title: i < 0 ? "" : x.slice(i + 1).replace(/\s*\(.*$/, "").trim() }; }).filter(x => Number.isFinite(x.at));
 // L'émission d'une chaîne à une minute donnée, et la suivante.
 const slot = (row, minute, evening) => {
@@ -95,7 +95,7 @@ widget = {
 
     // Le motif : la touche de télécommande, avec le numéro de la chaîne.
     const key = (r, size, font) => ZStack({ width: size, height: size, background: well, cornerRadius: 10 },
-      r.number ? t(r.number, font, "bold") : Icon(ICONS[r.icon || r.name] || "broadcast", { font: small || wide ? 17 : 20, color: ink }));
+      r.number ? t(r.number, font, "bold") : Icon(ICONS[r.icon] || "broadcast", { font: 17, color: ink }));
     const bar = (s, h = 4) => { const v = s.cur ? Math.min(1, Math.max(0, (nowMin - s.cur.at) / (s.cur.end - s.cur.at))) : 0;
       return Progress({ value: v, total: 1, tint: accent, maxWidth: "infinity", height: h, accentable: true }); };
     const title = s => (s.cur || s.next).title;
@@ -114,7 +114,7 @@ widget = {
 
     const name = view.canal ? "Canal+" : "TNT";
     if (small) {
-      const tnt = g ? g.tnt : [], canal = (g ? g.canal : []).map(c => ({ ...c, icon: c.name, name: c.name === "Canal+" ? c.name : "Canal+ " + c.name }));
+      const tnt = g ? g.tnt : [], canal = g ? g.canal : [];
       const list = slots(view.canal ? [...canal, ...tnt] : [...tnt, ...canal]);   // toutes les chaînes, page après page
       if (!list.length) return VStack(base, empty);
       return VStack({ ...base, padding: { horizontal: 4, bottom: 4 } }, List({ id: "small", spacing: 0 }, Header({ height: 32 }, t(old ? stamp.slice(8) : "À la TV", 15, "bold", { ...LEFT, minScale: 0.8 })),
@@ -122,10 +122,10 @@ widget = {
           HStack({ spacing: 8 }, key(s.row, 28, 13), t(s.row.name, 13, "semibold", { lineLimit: 2, minScale: 0.85, ...LEFT })), Spacer({ minLength: 0 }),
           t(title(s), 13, "bold", { lineLimit: 2, minScale: 0.8, ...LEFT }), second(when(s), 13, { padding: { vertical: 4 } }), bar(s)))));
     }
-    // Une ligne : la touche, le titre, la chaîne et l'heure, la part déjà passée, en 15 pt dans le Très grand.
+    // Une ligne : la touche, la chaîne et l'heure, le titre, la part déjà passée, en 15 pt dans le Très grand.
     const size = xl ? 15 : 13, line = (s, h) => HStack({ spacing: 12, height: h, maxWidth: "infinity", frameAlign: "leading" }, key(s.row, 36, size),
-      VStack({ align: "leading", spacing: xl ? 6 : 4, maxWidth: "infinity", frameAlign: "leading" }, t(title(s), size, "semibold", { ...LEFT, minScale: 0.85 }),
-        second(s.row.name + " · " + when(s), size, { minScale: 0.85 }), evening || !xl && !wide ? null : bar(s)));
+      VStack({ align: "leading", spacing: xl ? 6 : 4, maxWidth: "infinity", frameAlign: "leading" }, HStack({ spacing: 8, align: "baseline" }, t(s.row.name, size, "bold", { color: accent, ...(xl ? { minScale: 0.87 } : LEFT) }), xl ? Spacer({ minLength: 0 }) : null, t(when(s), size, "regular", { color: gray, fixedSize: true })),
+        t(title(s), size, "semibold", { ...LEFT, minScale: 0.85 }), evening || !xl && !wide ? null : bar(s)));
     const rows = (h, head, o = {}, canal = view.canal) => List({ id: (canal ? "canal" : "tnt") + (evening ? view.day : "Direct"), spacing: 0 }, Header({ height: 32, ...o }, t(head, medium ? 15 : 17, "bold", { ...LEFT, minScale: 0.75 })),
       slots(canal ? g.canal : g.tnt).map(s => line(s, h)));
 
